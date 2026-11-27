@@ -11,9 +11,9 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "@indoorequal/vue-maplibre-gl": "^9.0.1",
     "axios": "^1.21.1",
-    "maplibre-gl": "^6.19.0",
+    "mapbox-gl": "^3.36.0",
+    "sass": "^1.108.2",
     "vue": "^3.5.42"
   },
   "devDependencies": {
