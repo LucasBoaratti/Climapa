@@ -2,7 +2,7 @@
 
 import * as mapboxgl from "mapbox-gl/esm";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { onBeforeUnmount, onMounted, onUnmounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 
 // Buscando o token
 const token = import.meta.env.VITE_MAPBOX_TOKEN;
