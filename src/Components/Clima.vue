@@ -1,16 +1,104 @@
-<!-- URL: https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,daylight_duration,precipitation_probability_max,precipitation_sum,uv_index_max,wind_speed_10m_max,moon_phase,moonset,moonrise,wind_gusts_10m_max,precipitation_hours,sunshine_duration&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,relative_humidity_2m,wind_gusts_10m,cloud_cover,visibility,dew_point_2m,pressure_msl&current=temperature_2m,relative_humidity_2m,is_day,wind_speed_10m,precipitation,weather_code,apparent_temperature,wind_gusts_10m,cloud_cover,pressure_msl&timezone=auto&forecast_days=7 -->
 <script setup lang="ts">
 
+import { useClima } from '@/Composables/useClima';
+import { obterIconeClima } from '@/Utils/ObterIconeClima';
 
+// Buscando as variáveis retornadas da função getClima  
+const { tempo, loading, erro } = useClima();
 
 </script>
 
 <template>
-    <section>
-        <h1>Clima</h1>
-    </section>
+    <aside v-if="loading || erro || tempo" class="painelClima">
+        <p v-if="loading"">Carregando...</p>
+        <p v-else-if="erro">{{ erro }}</p>
+        <div v-else-if="tempo">
+            <div class="iconeTemperatura">
+                <h1>{{ obterIconeClima(tempo.momento.codigoClima, tempo.momento.ehDia).icone }}</h1>
+                <h2>{{ obterIconeClima(tempo.momento.codigoClima, tempo.momento.ehDia).descricao }}</h2>
+            </div>
+            <div class="dadosMomento">
+                <p style="font-weight: bold;">Temperatura:</p>
+                <p>{{ tempo.momento.temperatura }}°C</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Sensação térmica:</p>
+                <p>{{ tempo.momento.sensacaoTermica }}°C</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Umidade:</p>
+                <p>{{ tempo.momento.umidade }}%</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Velocidade do vento:</p>
+                <p>{{ tempo.momento.velocidadeVento }}km/h</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Chuva acumulada:</p>
+                <p>{{ tempo.momento.precipitacao }}%</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Rajadas de vento:</p>
+                <p>{{ tempo.momento.rajadasVento }}km/h</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Cobertura de nuvens:</p>
+                <p>{{ tempo.momento.coberturaNuvens }}%</p>
+            </div>
+            <div class="dadosMomento">
+                <p>Pressão do ar:</p>
+                <p>{{ tempo.momento.pressaoMar }}hPa</p>
+            </div>
+            <div class="botoes">
+                <button type="button" class="botao">Ver mais detalhes</button>
+                <button type="button" class="botao">Previsão para 7 dias</button>
+            </div>
+        </div>
+    </aside>
 </template>
 
 <style lang="scss" scoped>
+
+.painelClima {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 15px;
+    max-width: 31.25rem;
+
+    .iconeTemperatura {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .dadosMomento {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.25rem;
+        line-height: 1.5625rem;
+    }
+
+    .botoes {
+        display: flex;
+        gap: 1.875rem;
+        margin-top: 15px;
+
+        .botao {
+            padding: 7px;
+            border: none;
+            border-radius: 15px;
+            background-color: #daa520;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    }
+}
 
 </style>

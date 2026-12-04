@@ -3,6 +3,8 @@
 import * as mapboxgl from "mapbox-gl/esm";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { useClima } from "@/Composables/useClima";
+import Clima from "./Clima.vue";
 
 // Buscando o token
 const token = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -29,7 +31,7 @@ onMounted(() => {
         container: containerMapa.value,
         center: [-47.187477, -22.835274],
         style: 'mapbox://styles/mapbox/satellite-streets-v12',
-        zoom: 14,
+        zoom: 16.5,
         localFontFamily: "Comic Sans MS",
     });
 
@@ -49,6 +51,11 @@ onMounted(() => {
             .setLngLat([lng, lat])
             .addTo(mapaCriado);
         }
+
+        // Chamando a função do clima para exibir as informações no popup
+        const { getClima } = useClima();
+
+        void getClima(lat, lng);
     });
 });
 
@@ -65,6 +72,8 @@ onBeforeUnmount(() => {
 
 <template>
     <div ref="containerMapa" class="mapa"></div>
+
+    <Clima/>
 </template>
 
 <style lang="scss" scoped>
