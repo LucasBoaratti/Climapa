@@ -12,6 +12,9 @@ const nomeLocal = ref<string | null>(null);
 const loading = ref(false);
 const erro = ref<string | null>(null);
 
+// Controlando o modal de dados do clima e o pin
+const painelClimaAberto = ref<boolean>(true);
+
 // Função que busca o nome do local a partir das coordenadas
 async function getNomeLocal(lat: number, lon: number): Promise<string | null> {
     try {
@@ -19,19 +22,42 @@ async function getNomeLocal(lat: number, lon: number): Promise<string | null> {
             params: {
                 longitude: lon,
                 latitude: lat,
-                types: "place",
                 language: "pt",
                 access_token: token,
             },
         });
 
         // Buscando o primeiro resultado ao clicar
-        const feature = response.data.feature?.[0];
+        const feature = response.data.features?.[0];
+        
+        if (!feature) {
+            return null;
+        }
+
+        const { feature_type, name, context } = feature.properties;
+
+        const nivel = { ...context, [feature_type]: { name } };
+
+        // Montando a exibição do nome e removendo os que não existem
+        const exibirLocal = [
+            nivel.neighoborhood?.name,
+            nivel.locality?.name,
+            nivel.place?.name,
+        ].filter(Boolean);
+
+        // Definindo os estados pela sigla
+        const estado = nivel.region?.region_code ?? nivel.region?.name;
+
+        // Juntando tudo em um só texto
+        const local = exibirLocal.join(", ");
+        const resultado = estado ? `${local} - ${estado}` : local;
 
         // Caso não ache nenhum nome, retorna null
-        return feature?.properties?.name ?? null;
+        return resultado || null;
     }
-    catch {
+    catch (error) {
+        console.error("Erro ao buscar local: ", error);
+
         return null;
     }
 }
@@ -40,6 +66,7 @@ async function getNomeLocal(lat: number, lon: number): Promise<string | null> {
 export function useClima() {
     async function getClima(lat: number, lon: number) {
         loading.value = true;
+        painelClimaAberto.value = true;
         erro.value = null;
         tempo.value = null;
         nomeLocal.value = null;
@@ -82,6 +109,7 @@ export function useClima() {
         nomeLocal,
         loading,
         erro,
+        painelClimaAberto,
         getClima,
     };
 }
