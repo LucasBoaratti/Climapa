@@ -4,12 +4,19 @@ import { useClima } from '@/Composables/useClima';
 import { obterIconeClima } from '@/Utils/IconeClima.ts';
 import ClimaSeteDias from './ClimaSeteDias.vue';
 import { X } from '@lucide/vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 // Buscando as variáveis retornadas da função getClima  
 const { tempo, nomeLocal, loading, painelClimaAberto, erro } = useClima();
 
-const exibirComponente = ref<boolean | null>(null);
+const exibirComponente = ref<boolean>(false);
+
+// Garantindo que o painel foi aberto antes de exibir o componente
+watch(painelClimaAberto, (aberto) => {
+    if (!aberto) {
+        exibirComponente.value = false;
+    }
+});
 
 </script>
 
@@ -67,7 +74,7 @@ const exibirComponente = ref<boolean | null>(null);
         </aside>
 
         <!-- Exibindo o componente apenas se o usuário clicar no botão -->
-        <ClimaSeteDias v-if="exibirComponente"/>
+        <ClimaSeteDias v-if="painelClimaAberto && exibirComponente" @fechar="exibirComponente = false"/>
     </div>
 </template>
 
