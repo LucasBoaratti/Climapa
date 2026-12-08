@@ -2,7 +2,7 @@
 
 import * as mapboxgl from "mapbox-gl/esm";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useClima } from "@/Composables/useClima";
 import Clima from "./Clima.vue";
 
@@ -12,11 +12,22 @@ const token = import.meta.env.VITE_MAPBOX_TOKEN;
 // Referenciando o container do mapa
 const containerMapa = ref<HTMLDivElement | null>(null);
 
+// Chamando a função do clima para exibir as informações no popup
+const { getClima, painelClimaAberto } = useClima();
+
 // Instanciando o mapa para ser montado e desmontado
 let mapa: mapboxgl.Map | null = null;
 
 // Instanciando um pin para o usuário inseri-lo no mapa após um clique
 let pin: mapboxgl.Marker | null = null;
+
+// Caso o painél do clima se feche, o pin sai do mapa
+watch(painelClimaAberto, (aberto) => {
+    if (!aberto) {
+        pin?.remove();
+        pin = null;
+    }
+});
 
 // Montando o componente do mapa
 onMounted(() => {
@@ -51,9 +62,6 @@ onMounted(() => {
             .setLngLat([lng, lat])
             .addTo(mapaCriado);
         }
-
-        // Chamando a função do clima para exibir as informações no popup
-        const { getClima } = useClima();
 
         void getClima(lat, lng);
     });
