@@ -5,11 +5,13 @@ import { obterIconeClima } from '@/Utils/IconeClima.ts';
 import ClimaSeteDias from './ClimaSeteDias.vue';
 import { X } from '@lucide/vue';
 import { ref, watch } from 'vue';
+import Detalhes from './Detalhes.vue';
 
-// Buscando as variáveis retornadas da função getClima  
+// Buscando as variáveis retornadas de cada função 
 const { tempo, nomeLocal, loading, painelClimaAberto, erro } = useClima();
 
 const exibirComponente = ref<boolean>(false);
+const exibirDetalhes = ref<boolean>(false);
 
 // Garantindo que o painel foi aberto antes de exibir o componente
 watch(painelClimaAberto, (aberto) => {
@@ -67,7 +69,7 @@ watch(painelClimaAberto, (aberto) => {
                     <p>{{ tempo.momento.pressaoMar }}hPa</p>
                 </div>
                 <div class="botoes">
-                    <button type="button" class="botao">Ver mais detalhes</button>
+                    <button type="button" class="botao" @click="exibirDetalhes = !exibirDetalhes">{{ !exibirDetalhes ? "Ver detalhes" : "Fechar"}}</button>
                     <button type="button" class="botao" @click="exibirComponente = !exibirComponente">{{ !exibirComponente ? "Previsão para 7 dias" : "Fechar" }}</button>
                 </div>
             </div>
@@ -75,6 +77,9 @@ watch(painelClimaAberto, (aberto) => {
 
         <!-- Exibindo o componente apenas se o usuário clicar no botão -->
         <ClimaSeteDias v-if="painelClimaAberto && exibirComponente" @fechar="exibirComponente = false"/>
+
+        <!-- Exibindo o componente de detalhes -->
+        <Detalhes v-if="painelClimaAberto && exibirDetalhes" @fechar="exibirDetalhes = false"/>
     </div>
 </template>
 
