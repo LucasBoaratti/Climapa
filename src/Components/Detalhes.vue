@@ -4,6 +4,7 @@ import { useClima } from '@/Composables/useClima';
 import { obterIconeClima } from '@/Utils/IconeClima';
 import { formatarHora } from '@/Utils/FormatarHora';
 import { formatarData } from '@/Utils/FormatarData';
+import TooltipHoras from './TooltipHoras.vue';
 import { computed, defineEmits, ref, watch } from 'vue';
 import { X, ChevronLeft, ChevronRight } from '@lucide/vue';
 
@@ -86,10 +87,27 @@ function avancar() {
                 </button>
                 <div class="listaHoras">
                     <div v-for="hora in horasExibidas" :key="hora.horario" class="climaHora">
-                        <p class="horario">{{ formatarHora(hora.horario).horaCompleta }}</p>
+                        <p class="horario" style="cursor: pointer;">{{ formatarHora(hora.horario).horaCompleta }}</p>
                         <span class="icone">{{ obterIconeClima(hora.codigoClima).icone }}</span>
                         <h2 class="temperatura">{{ hora.temperatura }}°C</h2>
-                        <p v-if="hora.chanceChuva != null" class="chanceChuva">{{ hora.chanceChuva }}%</p>
+                        <div class="dadosChuva">
+                            <p v-if="hora.chanceChuva != null">☔ {{ hora.chanceChuva }}%</p>
+                            <p>💨 {{ hora.velocidadeVento }}km/h</p>
+                            <p>💧 {{ hora.umidade }}%</p>
+                        </div>
+                         <!-- Abrindo um tooltip se o usuário passar o mouse por cima -->
+                        <TooltipHoras
+                            :sensacao-termica="hora.sensacaoTermica"
+                            :precipitacao="hora.precipitacao"
+                            :rajadas-vento="hora.rajadasVento"
+                            :velocidade-vento="hora.velocidadeVento"
+                            :cobertura-nuvens="hora.coberturaNuvens"
+                            :visibilidade="hora.visibilidade"
+                            :pressao-mar="hora.pressaoMar"
+                            :ponto-orvalho="hora.pontoOrvalho"
+                        >
+                            <p>Ver mais detalhes</p>
+                        </TooltipHoras>
                     </div>
                 </div>
                 <button 
@@ -107,6 +125,7 @@ function avancar() {
 </template>
 
 <style lang="scss" scoped>
+
 .containerClimaHoras {
     position: relative;
     display: flex;
@@ -224,8 +243,15 @@ function avancar() {
         font-size: 1.5rem;
     }
 
-    .chanceChuva {
+    .dadosChuva {
         font-size: 0.85rem;
     }
+
+    .maisDetalhes {
+        text-decoration: underline;
+        font-size: 1rem;
+        cursor: pointer;
+    }
 }
+
 </style>
