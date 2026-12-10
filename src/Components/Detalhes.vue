@@ -7,7 +7,7 @@ import { formatarData } from '@/Utils/FormatarData';
 import { computed, defineEmits, ref, watch } from 'vue';
 import { X, ChevronLeft, ChevronRight } from '@lucide/vue';
 
-const { tempo, nomeLocal } = useClima();
+const { tempo, erro, loading, nomeLocal } = useClima();
 
 const horasVisiveis = 5;
 const indiceInicio = ref(0);
@@ -28,7 +28,7 @@ const dataHoje = computed(() => {
     if (!dataIso) {
         return "";
     }
-    
+
     return formatarData(dataIso).dataCurta;
 });
 
@@ -66,9 +66,11 @@ function avancar() {
 
 <template>
     <section>
-        <div v-if="tempo" class="containerClimaHoras">
+        <div v-if="tempo || loading || erro" class="containerClimaHoras">
+            <p v-if="loading">Carregando...</p>
+            <p v-if="erro">Erro ao carregar clima.</p>
             <div class="fecharModal">
-                <h2>Previsão de hora em hora, do dia {{ dataHoje }} para {{ nomeLocal ?? "Local sem nome" }}</h2>
+                <h2>Previsão de hora em hora, do dia {{ dataHoje }}, para {{ nomeLocal ?? "Local sem nome" }}</h2>
                 <X color="#fff" :size="20" @click="emit('fechar')" style="cursor: pointer;"/>
             </div>
             <hr>
