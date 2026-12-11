@@ -27,7 +27,7 @@ export interface DadosClimaDia {
     codigoClima: number;
     nascerSol: string;
     porSol: string;
-    duracaoDia: number;
+    duracaoDia: string;
     chanceMaximaChuva: number | null;
     totalChuva: number;
     indiceUV: number;
@@ -38,7 +38,7 @@ export interface DadosClimaDia {
 export interface DadosClimaDiaDetalhado {
     rajadasVento: number;
     precipitacaoHoras: number;
-    duracaoLuzSolar: number;
+    duracaoLuzSolar: string;
     faseLua: number;
     nascerLua: string | null;
     porLua: string | null;
