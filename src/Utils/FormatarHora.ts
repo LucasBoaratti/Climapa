@@ -1,5 +1,5 @@
 // Função para formatar a hora no formato HH:MM
-export function formatarHora(horario: string) {
+export function formatarHora(horario?: string | null) {
     // Verificando se o horário foi informado
     if (!horario) {
         return {
