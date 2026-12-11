@@ -89,12 +89,18 @@ watch(painelClimaAberto, (aberto) => {
     position: absolute;
     top: 1rem;
     left: 1rem;
-    z-index: 1000px;
+    z-index: 1000;
     display: flex;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 1rem;
     max-width: calc(100vw - 2rem); // Evitando a ultrapassagem dos cards da tela
+    pointer-events: none;
+
+    // Reativa os cliques e interações para os cards e seus elementos internos
+    > * {
+        pointer-events: auto;
+    }
 
     .painelClima {
         display: flex;
@@ -107,7 +113,7 @@ watch(painelClimaAberto, (aberto) => {
 
         .fecharModal {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
             gap: 1rem;
         }
