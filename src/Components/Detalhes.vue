@@ -5,7 +5,7 @@ import { obterIconeClima } from '@/Utils/IconeClima';
 import { formatarHora } from '@/Utils/FormatarHora';
 import { formatarData } from '@/Utils/FormatarData';
 import TooltipHoras from './TooltipHoras.vue';
-import { computed, defineEmits, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { X, ChevronLeft, ChevronRight } from '@lucide/vue';
 
 const { tempo, erro, loading, nomeLocal } = useClima();

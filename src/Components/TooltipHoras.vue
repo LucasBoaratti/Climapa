@@ -19,7 +19,7 @@ const tooltipVisivel = ref(false);
 </script>
 
 <template>
-    <div
+    <section
         class="containerTooltip"
         @mouseenter="tooltipVisivel = true"
         @mouseleave="tooltipVisivel = false"
@@ -62,7 +62,7 @@ const tooltipVisivel = ref(false);
                 <p>{{ pontoOrvalho }}°C</p>
             </div>
         </div>
-    </div>
+    </section>
 </template>
 
 <style lang="scss" scoped>
@@ -75,7 +75,7 @@ const tooltipVisivel = ref(false);
         bottom: calc(100% + 8px);
         left: 50%;
         transform: translateX(-50%);
-        background: #1f2937;
+        background: #d3300f;
         color: #fff;
         padding: 6px 10px;
         border-radius: 6px;

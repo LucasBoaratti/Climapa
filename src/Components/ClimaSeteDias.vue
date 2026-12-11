@@ -3,8 +3,11 @@
 import { useClima } from '@/Composables/useClima';
 import { formatarData } from '@/Utils/FormatarData';
 import { obterIconeClima } from '@/Utils/IconeClima';
-import { defineEmits } from 'vue';
 import { X } from '@lucide/vue';
+import TooltipDias from './TooltipDias.vue';
+import { formatarHora } from '@/Utils/FormatarHora.ts';
+import { formatarSegundos } from '@/Utils/FormatarSegundos.ts';
+import { obterFaseLua } from '@/Utils/FaseLua.ts';
 
 // Emitindo um evento para fechar o painel de clima
 const emit = defineEmits<{
@@ -28,12 +31,30 @@ const { tempo, nomeLocal, loading, erro } = useClima();
                 </div>
                 <hr>
                 <div class="listaDias">
-                    <div v-for="dia in tempo.dias" :key="dia.data" class="climaSemana">
+                    <div v-for="(dia, index) in tempo.dias" :key="dia.data" class="climaSemana">
                         <strong>{{ formatarData(dia.data).diaSemana }}</strong>
                         <p>{{ formatarData(dia.data).dataCurta }}</p>
                         <span class="icone">{{ obterIconeClima(dia.codigoClima).icone }}</span>
                         <h2>{{ dia.temperaturaMaxima }}°C</h2>
                         <p>{{ dia.temperaturaMinima }}°C</p>
+                        <TooltipDias
+                            :chanceMaximaChuva="dia.chanceMaximaChuva"
+                            :totalChuva="dia.totalChuva"
+                            :precipitacaoHoras="dia.precipitacaoHoras"
+                            :indiceUV="dia.indiceUV"
+                            :nascerSol="formatarHora(dia.nascerSol).horaCompleta"
+                            :porSol="formatarHora(dia.porSol).horaCompleta"
+                            :duracaoDia="dia.duracaoDia != null ? formatarSegundos(dia.duracaoDia).horasMinutos : null"
+                            :duracaoLuzSolar="dia.duracaoLuzSolar != null ? formatarSegundos(dia.duracaoLuzSolar).horasMinutos : null"
+                            :velocidadeVento="dia.velocidadeVento"
+                            :rajadasVento="dia.rajadasVento"
+                            :faseLua="dia.faseLua != null ? obterFaseLua(dia.faseLua).descricao : null"
+                            :nascerLua="dia.nascerLua ? formatarHora(dia.nascerLua).horaCompleta : null"
+                            :porLua="dia.porLua ? formatarHora(dia.porLua).horaCompleta : null"
+                            :alinhamento="index <= 1 ? 'esquerda' : index >= tempo.dias.length - 2 ? 'direita' : 'centro'"
+                        >
+                            <p class="maisDetalhes">Ver mais detalhes</p>
+                        </TooltipDias>
                     </div>
                 </div>
             </div>
@@ -44,6 +65,7 @@ const { tempo, nomeLocal, loading, erro } = useClima();
 <style lang="scss" scoped>
     .containerClima7dias {
         position: relative;
+        z-index: 1000;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -107,7 +129,7 @@ const { tempo, nomeLocal, loading, erro } = useClima();
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
-            overflow-x: auto;
+            overflow: visible;
             color: #fff;
             padding: 0.5rem 0;
         }
